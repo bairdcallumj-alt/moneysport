@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architects of the Spectacle</title>
+  <style>
+    :root {
+      --black: #090706;
+      --charcoal: #17120f;
+      --stone: #b8aca0;
+      --stone-dark: #6f6258;
+      --gold: #d7a84a;
+      --deep-gold: #8c6220;
+      --blood: #7d1518;
+      --cream: #f2e6d2;
+      --shadow: rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(215, 168, 74, 0.18), transparent 26%),
+        linear-gradient(180deg, rgba(9, 7, 6, 0.7), rgba(9, 7, 6, 0.98)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 80px),
+        var(--black);
+      overflow-x: hidden;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      padding: 42px 28px 60px;
+    }
+
+    .page::before,
+    .page::after {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 130px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(215,168,74,0.13), transparent);
+      opacity: 0.45;
+    }
+
+    .page::before { left: 0; }
+    .page::after {
+      right: 0;
+      transform: scaleX(-1);
+    }
+
+    header {
+      max-width: 1120px;
+      margin: 0 auto 36px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: var(--gold);
+      border: 1px solid rgba(215, 168, 74, 0.45);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+      box-shadow: 0 0 28px rgba(215, 168, 74, 0.12);
+    }
+
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.055em;
+      text-shadow: 0 8px 22px var(--shadow), 0 0 35px rgba(215, 168, 74, 0.22);
+    }
+
+    .subtitle {
+      max-width: 850px;
+      margin: 20px auto 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.55;
+      color: rgba(242, 230, 210, 0.82);
+    }
+
+    .pantheon {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255,215,120,0.08), transparent 38%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 120px);
+      max-width: 1220px;
+      margin: 0 auto;
+      position: relative;
+      padding: 36px 22px 28px;
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        radial-gradient(circle at 50% 0%, rgba(215,168,74,0.13), transparent 45%),
+        rgba(20, 15, 12, 0.78);
+      border: 1px solid rgba(215, 168, 74, 0.25);
+      box-shadow: 0 28px 80px rgba(0,0,0,0.62), inset 0 0 80px rgba(215,168,74,0.04);
+      overflow: hidden;
+    }
+
+    .pediment {
+      position: relative;
+      height: 126px;
+      margin: 0 auto 22px;
+      max-width: 1060px;
+      clip-path: polygon(50% 0%, 100% 78%, 94% 100%, 6% 100%, 0% 78%);
+      background:
+        linear-gradient(135deg, rgba(215,168,74,0.34), rgba(140,98,32,0.08)),
+        linear-gradient(180deg, #31251d, #120d0a);
+      border-bottom: 4px solid rgba(215,168,74,0.58);
+      box-shadow: inset 0 -18px 35px rgba(0,0,0,0.35), 0 18px 32px rgba(0,0,0,0.35);
+    }
+
+    .pediment span {
+      position: absolute;
+      left: 50%;
+      top: 68%;
+      transform: translate(-50%, -50%);
+      width: 72%;
+      max-width: 760px;
+      text-align: center;
+      font-size: clamp(0.68rem, 1.45vw, 1rem);
+      line-height: 1.2;
+      letter-spacing: clamp(0.08em, 0.8vw, 0.18em);
+      text-transform: uppercase;
+      color: rgba(242, 230, 210, 0.82);
+      font-family: Arial, Helvetica, sans-serif;
+      text-wrap: balance;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pillar-card {
+      position: relative;
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: var(--cream);
+      border-radius: 24px 24px 10px 10px;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.05), transparent 15%, rgba(255,255,255,0.04) 50%, transparent 85%, rgba(255,255,255,0.05)),
+        linear-gradient(180deg, #332820, #18100c 58%, #100b09);
+      border: 1px solid rgba(215, 168, 74, 0.28);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.48), inset 0 0 0 1px rgba(255,255,255,0.035);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(215,168,74,0.75);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.65), 0 0 34px rgba(215,168,74,0.15);
+    }
+
+    .capital,
+    .base {
+      height: 34px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 8px, transparent 8px 18px),
+        linear-gradient(180deg, #4a3a2e, #1d1510);
+      border-top: 1px solid rgba(215,168,74,0.42);
+      border-bottom: 1px solid rgba(215,168,74,0.42);
+      flex: 0 0 auto;
+    }
+
+    .image-wrap {
+      height: 270px;
+      position: relative;
+      margin: 18px 20px 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(215,168,74,0.35);
+      background:
+        linear-gradient(135deg, rgba(215,168,74,0.16), rgba(125,21,24,0.2)),
+        #201711;
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) contrast(1.05) brightness(0.85);
+      opacity: 0.88;
+    }
+
+    .image-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.68));
+    }
+
+    .role {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      z-index: 2;
+      font-family: Arial, Helvetica, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      color: var(--gold);
+      background: rgba(0,0,0,0.62);
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(215,168,74,0.28);
+    }
+
+    .content {
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      text-align: center;
+    }
+
+    blockquote {
+      font-size: clamp(1.22rem, 2vw, 1.58rem);
+      line-height: 1.16;
+      color: #fff2d0;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.42);
+    }
+
+    blockquote::before,
+    blockquote::after {
+      color: var(--gold);
+    }
+
+    blockquote::before { content: "“"; }
+    blockquote::after { content: "”"; }
+
+    h2 {
+      margin-top: auto;
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+    }
+
+    .mini {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: rgba(242, 230, 210, 0.72);
+    }
+
+    .tag {
+      display: inline-block;
+      margin: 0 auto;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: linear-gradient(90deg, var(--gold), #ffe2a1, var(--deep-gold));
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .floor {
+      position: relative;
+      margin: 24px auto 0;
+      height: 44px;
+      max-width: 1120px;
+      border-radius: 6px 6px 28px 28px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 55px),
+        linear-gradient(180deg, #443428, #17100d);
+      border: 1px solid rgba(215,168,74,0.34);
+      box-shadow: 0 20px 36px rgba(0,0,0,0.45);
+    }
+
+    .floor::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(215,168,74,0.45), transparent);
+      filter: blur(1px);
+    }
+
+    .teacher-note {
+      max-width: 920px;
+      margin: 28px auto 0;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+      color: rgba(242,230,210,0.7);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .teacher-note strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 940px) {
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-card {
+        min-height: auto;
+      }
+
+      .image-wrap {
+        height: 320px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding: 28px 14px 42px;
+      }
+
+      .pantheon {
+        padding: 24px 12px;
+      }
+
+      .image-wrap {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="eyebrow">Global Games Case Studies</div>
+      <h1>Architects<br>of the Spectacle</h1>
+      <p class="subtitle">
+        Before the Global Games, powerful figures reshaped sport into something bigger: television, business, hype, celebrity, and global entertainment. They transformed games into spectacles watched by millions. But one question remains: was our anonymous founder inspired by them?
+      </p>
+    </header>
+
+    <section class="pantheon" aria-label="Architects of the Spectacle">
+      <div class="pediment"><span>The Three Pillars of Modern Sport Entertainment</span></div>
+
+      <div class="pillars">
+        <a class="pillar-card" href="kerry-packer.html">
+          <div class="capital"></div>
+          <div class="image-wrap">
+            <img src="kerry-packer.jpg" alt="Kerry Packer image placeholder" />
+            <div class="role">Television Revolutionary</div>
+          </div>
+          <div class="content">
+            <blockquote>Sport was no longer just played. It was packaged for the screen.</blockquote>
+            <h2>Kerry Packer</h2>
+            <p class="mini">World Series Cricket, night matches, coloured uniforms, bigger player pay, and the blueprint for the modern cricket spectacle.</p>
+            <span class="tag">Cricket becomes TV</span>
+          </div>
+          <div class="base"></div>
+        </a>
+
+        <a class="pillar-card" href="bernie-ecclestone.html">
+          <div class="capital"></div>
+          <div class="image-wrap">
+            <img src="bernie-ecclestone.jpg" alt="Bernie Ecclestone image placeholder" />
+            <div class="role">Empire Builder</div>
+          </div>
+          <div class="content">
+            <blockquote>Speed became a global product, sold city by city, screen by screen.</blockquote>
+            <h2>Bernie Ecclestone</h2>
+            <p class="mini">Formula One’s commercial rise, global television rights, elite branding, sponsor power, and the transformation of racing into an empire.</p>
+            <span class="tag">Racing becomes empire</span>
+          </div>
+          <div class="base"></div>
+        </a>
+
+        <a class="pillar-card" href="dana-white.html">
+          <div class="capital"></div>
+          <div class="image-wrap">
+            <img src="dana-white.jpg" alt="Dana White image placeholder" />
+            <div class="role">Master Promoter</div>
+          </div>
+          <div class="content">
+            <blockquote>The fight was only half the product. The story sold the arena.</blockquote>
+            <h2>Dana White</h2>
+            <p class="mini">UFC promotion, personality-driven sport, controversy, social media hype, rivalries, and the modern entertainment-first combat model.</p>
+            <span class="tag">Combat becomes hype</span>
+          </div>
+          <div class="base"></div>
+        </a>
+      </div>
+
+      <div class="floor"></div>
+    </section>
+
+    <p class="teacher-note">
+      <strong>Image files:</strong> add your images to the same folder using <strong>kerry-packer.jpg</strong>, <strong>bernie-ecclestone.jpg</strong>, and <strong>dana-white.jpg</strong>. Each pillar links to its own future page.
+    </p>
+  </main>
+</body>
+</html>
